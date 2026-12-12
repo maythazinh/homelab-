@@ -1,0 +1,23 @@
+# Argo CD manages its own install from the same folder the bootstrap used.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: argocd
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/maythazinh/homelab.git
+    targetRevision: main
+    path: bootstrap/argocd
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: argocd
+  syncPolicy:
+    automated:
+      # No prune: a bad commit must not be able to delete Argo CD itself.
+      prune: false
+      selfHeal: true
+    syncOptions:
+      # The Application CRDs are too large for client-side apply annotations.
+      - ServerSideApply=true

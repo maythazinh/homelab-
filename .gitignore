@@ -1,0 +1,8 @@
+# Cluster credentials must never be committed: this repo is public.
+*.kubeconfig
+k3s.yaml
+homelab.yaml
+*.key
+*.pem
+.env
+node-token

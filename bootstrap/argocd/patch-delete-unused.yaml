@@ -1,0 +1,19 @@
+# 8 GB node, one user, app-of-apps only: no SSO (dex), no notifications,
+# no ApplicationSet generators. Their Services and RBAC stay but are idle.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: argocd-dex-server
+$patch: delete
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: argocd-notifications-controller
+$patch: delete
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: argocd-applicationset-controller
+$patch: delete

@@ -1,0 +1,8 @@
+# Traefik talks plain HTTP to argocd-server; without this the server
+# redirects to HTTPS forever. Reachable on the LAN and Tailscale only.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: argocd-cmd-params-cm
+data:
+  server.insecure: "true"
